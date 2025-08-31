@@ -46,22 +46,11 @@ process GUBBINS_CLUSTER_DIAGNOSTIC {
         touch ${cluster_id}.node_labelled.final_tree.tre
         echo "Gubbins not run due to insufficient sequences." >> .diagnostics.log
     else
-        if [ "$use_hybrid" = "true" ]; then
-            run_gubbins.py \\
-                --starting-tree ${starting_tree} \\
-                --prefix ${cluster_id} \\
-                --first-tree-builder ${first_tree_builder} \\
-                --tree-builder ${tree_builder} \\
-                --iterations ${iterations} \\
-                --min-snps ${min_snps} \\
-                --threads ${cpus} \\
-                ${alignment} >> .diagnostics.log 2>&1 || echo "ERROR: Gubbins failed for cluster ${cluster_id}" >> .diagnostics.log
-        else
-            run_gubbins.py \\
-                --starting-tree ${starting_tree} \\
-                --prefix ${cluster_id} \\
-                --tree-builder ${tree_builder} \\
-                --iterations ${iterations} \\
+        run_gubbins.py \\
+            --starting-tree ${starting_tree} \\
+            --prefix ${cluster_id} \\
+            --tree-builder ${tree_builder} \\
+            --iterations ${iterations} \\
                 --min-snps ${min_snps} \\
                 --threads ${cpus} \\
                 ${alignment} >> .diagnostics.log 2>&1 || echo "ERROR: Gubbins failed for cluster ${cluster_id}" >> .diagnostics.log

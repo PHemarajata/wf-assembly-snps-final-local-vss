@@ -36,8 +36,8 @@ include { INFILE_HANDLING_UNIX as REF_INFILE_HANDLING_UNIX } from "../modules/lo
 include { INPUT_CHECK                                      } from "../subworkflows/local/input_check"
 include { INPUT_CHECK as REF_INPUT_CHECK                   } from "../subworkflows/local/input_check"
 include { CLUSTERING                                       } from "../subworkflows/local/clustering"
-include { FILTER_ATCG_COLUMNS                              } from '../modules/local/filter_atcg_columns/main.nf'
-include { GUBBINS_CLUSTER_DIAGNOSTIC                       } from "../subworkflows/local/clustered_snp_tree"
+include { FILTER_ATCG_COLUMNS                              } from "../modules/local/filter_atcg_columns/main.nf"
+include { GUBBINS_CLUSTER_DIAGNOSTIC                       } from "../modules/local/gubbins_cluster_diagnostic/main.nf"
 include { INTEGRATE_RESULTS                                } from "../subworkflows/local/integrate_results"
 include { USHER_PLACEMENT                                  } from "../subworkflows/local/usher_placement"
 include { SKA_ALIGN                                        } from "../modules/local/ska_align"
@@ -181,45 +181,31 @@ workflow ASSEMBLY_SNPS_SCALABLE {
         )
         ch_versions = ch_versions.mix(IQTREE_FAST.out.versions)
 
-      /*
-/*
-/*
- * Invoke FILTER_ATCG_COLUMNS after SKA_ALIGN and IQTREE_FAST,
- * before GUBBINS_CLUSTER_DIAGNOSTIC.
- */
+        // Invoke FILTER_ATCG_COLUMNS for each alignment
+        FILTER_ATCG_COLUMNS(
+            SKA_ALIGN.out.alignment
+        )
+        ch_versions = ch_versions.mix(FILTER_ATCG_COLUMNS.out.versions)
 
-// Join SKA_ALIGN and IQTREE_FAST outputs by cluster_id
-ch_filter_input = SKA_ALIGN.out.alignment
-    .join(IQTREE_FAST.out.tree, by: 0)
-    .map { tuple ->
-        def cluster_id = tuple[0]
-        def alignment = tuple[1]
-        // def tree = tuple[2]
-        tuple(cluster_id, alignment)
-    }
+        // Join filtered alignments with trees by cluster_id
+        ch_for_gubbins = FILTER_ATCG_COLUMNS.out.filtered_alignment
+            .join(IQTREE_FAST.out.tree, by: 0)   // -> (cluster_id, filtered.fa, tree)
 
-// Unpack the tuple for FILTER_ATCG_COLUMNS
-// ch_cluster_id = ch_filter_input.map { it[0] }
-// ch_alignment  = ch_filter_input.map { it[1] }
+        // Use multiMap to separate inputs for GUBBINS_CLUSTER_DIAGNOSTIC
+        ch_for_gubbins
+            .multiMap { cluster_id, alignment, tree ->
+                cluster_ids: cluster_id
+                alignments: alignment
+                trees: tree
+            }
+            .set { gubbins_input }
 
-// Invoke FILTER_ATCG_COLUMNS for each cluster
-// Run filter on (cluster_id, alignment) tuples from SKA
-FILTER_ATCG_COLUMNS(ch_filter_input)
-ch_versions = ch_versions.mix(FILTER_ATCG_COLUMNS.out.versions)
-
-// Join filtered alignments with trees by cluster_id
-ch_for_gubbins = FILTER_ATCG_COLUMNS.out.filtered_alignment
-                   .join(IQTREE_FAST.out.tree, by: 0)   // -> (cluster_id, filtered.fa, tree)
-
-// If your Gubbins module takes a single tuple:
-//GUBBINS_CLUSTER_DIAGNOSTIC( ch_for_gubbins )
-//ch_versions = ch_versions.mix(GUBBINS_CLUSTER_DIAGNOSTIC.out.versions)
-
-// Or, if it wants three channels, split:
-ch_gubbins_id   = ch_for_gubbins.map{ it[0] }
-ch_gubbins_aln  = ch_for_gubbins.map{ it[1] }
-ch_gubbins_tree = ch_for_gubbins.map{ it[2] }
-GUBBINS_CLUSTER_DIAGNOSTIC(ch_gubbins_id, ch_gubbins_aln, ch_gubbins_tree)
+        GUBBINS_CLUSTER_DIAGNOSTIC(
+            gubbins_input.cluster_ids,
+            gubbins_input.alignments,
+            gubbins_input.trees
+        )
+        ch_versions = ch_versions.mix(GUBBINS_CLUSTER_DIAGNOSTIC.out.versions)
 
         // Collect cluster results for integration
         ch_cluster_alignments = GUBBINS_CLUSTER_DIAGNOSTIC.out.filtered_alignment

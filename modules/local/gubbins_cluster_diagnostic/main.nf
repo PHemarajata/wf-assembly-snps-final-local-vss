@@ -39,6 +39,11 @@ process GUBBINS_CLUSTER_DIAGNOSTIC {
     echo "Sequence count: \$seq_count" >> .diagnostics.log
     echo "Alignment length: \$aln_len" >> .diagnostics.log
 
+    # Check if input files exist and are readable
+    echo "Input file checks:" >> .diagnostics.log
+    echo "Alignment file: ${alignment} - \$(ls -la ${alignment})" >> .diagnostics.log
+    echo "Starting tree: ${starting_tree} - \$(ls -la ${starting_tree})" >> .diagnostics.log
+
     if [ \$seq_count -lt 3 ]; then
         echo "WARNING: Alignment has only \$seq_count sequences. Skipping Gubbins." >> .diagnostics.log
         touch ${cluster_id}.filtered_polymorphic_sites.fasta
@@ -46,7 +51,16 @@ process GUBBINS_CLUSTER_DIAGNOSTIC {
         touch ${cluster_id}.node_labelled.final_tree.tre
         echo "Gubbins not run due to insufficient sequences." >> .diagnostics.log
     else
-        if [ "$use_hybrid" = "true" ]; then
+        echo "Running Gubbins with the following parameters:" >> .diagnostics.log
+        echo "  iterations: ${iterations}" >> .diagnostics.log
+        echo "  tree_builder: ${tree_builder}" >> .diagnostics.log
+        echo "  first_tree_builder: ${first_tree_builder}" >> .diagnostics.log
+        echo "  min_snps: ${min_snps}" >> .diagnostics.log
+        echo "  use_hybrid: ${use_hybrid}" >> .diagnostics.log
+        echo "  cpus: ${cpus}" >> .diagnostics.log
+
+        if [ "${use_hybrid}" = "true" ]; then
+            echo "Running Gubbins with hybrid mode..." >> .diagnostics.log
             run_gubbins.py \\
                 --starting-tree ${starting_tree} \\
                 --prefix ${cluster_id} \\
@@ -55,8 +69,10 @@ process GUBBINS_CLUSTER_DIAGNOSTIC {
                 --iterations ${iterations} \\
                 --min-snps ${min_snps} \\
                 --threads ${cpus} \\
-                ${alignment} >> .diagnostics.log 2>&1 || echo "ERROR: Gubbins failed for cluster ${cluster_id}" >> .diagnostics.log
+                ${alignment} >> .diagnostics.log 2>&1
+            gubbins_exit_code=\$?
         else
+            echo "Running Gubbins without hybrid mode..." >> .diagnostics.log
             run_gubbins.py \\
                 --starting-tree ${starting_tree} \\
                 --prefix ${cluster_id} \\
@@ -64,7 +80,18 @@ process GUBBINS_CLUSTER_DIAGNOSTIC {
                 --iterations ${iterations} \\
                 --min-snps ${min_snps} \\
                 --threads ${cpus} \\
-                ${alignment} >> .diagnostics.log 2>&1 || echo "ERROR: Gubbins failed for cluster ${cluster_id}" >> .diagnostics.log
+                ${alignment} >> .diagnostics.log 2>&1
+            gubbins_exit_code=\$?
+        fi
+
+        echo "Gubbins exit code: \$gubbins_exit_code" >> .diagnostics.log
+
+        if [ \$gubbins_exit_code -ne 0 ]; then
+            echo "ERROR: Gubbins failed for cluster ${cluster_id} with exit code \$gubbins_exit_code" >> .diagnostics.log
+            echo "Creating empty output files..." >> .diagnostics.log
+            touch ${cluster_id}.filtered_polymorphic_sites.fasta
+            touch ${cluster_id}.recombination_predictions.gff
+            touch ${cluster_id}.node_labelled.final_tree.tre
         fi
 
         # Check output file sizes and log
@@ -78,9 +105,9 @@ process GUBBINS_CLUSTER_DIAGNOSTIC {
         done
     fi
 
-   cat <<-END_VERSIONS > versions.yml
+    cat <<-END_VERSIONS > versions.yml
 "${task.process}":
-    gubbins: $(run_gubbins.py --version | sed 's/^/    /')
+    gubbins: \$(run_gubbins.py --version | sed 's/^/    /')
 END_VERSIONS
-"""
+    """
 }
