@@ -1,0 +1,716 @@
+Aug-31 12:54:20.083 [main] DEBUG nextflow.cli.Launcher - $> nextflow run main.nf -profile local_workstation,docker --input /home/phemarajata/Downloads/bp_finalset --outdir /home/phemarajata/Downloads/bp_finalsetresults_integrated --scalable_mode --integrate_results --mash_threshold 0.028 --max_cluster_size 50 --merge_singletons --mash_sketch_size 50000 --recombination gubbins --snp_package parsnp --run_gubbins true -resume
+Aug-31 12:54:20.158 [main] DEBUG nextflow.cli.CmdRun - N E X T F L O W  ~  version 25.04.6
+Aug-31 12:54:20.175 [main] DEBUG nextflow.plugin.PluginsFacade - Setting up plugin manager > mode=prod; embedded=false; plugins-dir=/home/phemarajata/.nextflow/plugins; core-plugins: nf-amazon@2.15.0,nf-azure@1.16.0,nf-cloudcache@0.4.3,nf-codecommit@0.2.3,nf-console@1.2.1,nf-google@1.21.1,nf-k8s@1.0.0,nf-tower@1.11.4,nf-wave@1.12.1
+Aug-31 12:54:20.201 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Enabled plugins: []
+Aug-31 12:54:20.201 [main] INFO  o.pf4j.DefaultPluginStatusProvider - Disabled plugins: []
+Aug-31 12:54:20.203 [main] INFO  org.pf4j.DefaultPluginManager - PF4J version 3.12.0 in 'deployment' mode
+Aug-31 12:54:20.215 [main] INFO  org.pf4j.AbstractPluginManager - No plugins
+Aug-31 12:54:20.235 [main] DEBUG nextflow.config.ConfigBuilder - Found config local: /home/phemarajata/wf-assembly-snps-final-local/nextflow.config
+Aug-31 12:54:20.238 [main] DEBUG nextflow.config.ConfigBuilder - Parsing config file: /home/phemarajata/wf-assembly-snps-final-local/nextflow.config
+Aug-31 12:54:20.268 [main] DEBUG n.secret.LocalSecretsProvider - Secrets store: /home/phemarajata/.nextflow/secrets/store.json
+Aug-31 12:54:20.274 [main] DEBUG nextflow.secret.SecretsLoader - Discovered secrets providers: [nextflow.secret.LocalSecretsProvider@69c6161d] - activable => nextflow.secret.LocalSecretsProvider@69c6161d
+Aug-31 12:54:20.294 [main] DEBUG nextflow.config.ConfigBuilder - Applying config profile: `local_workstation,docker`
+Aug-31 12:54:21.408 [main] DEBUG nextflow.config.ConfigBuilder - Available config profiles: [aspen_hpc, debug, shifter, test, local_workstation, conda, dgx_station, singularity, rosalind_hpc, test_full, docker]
+Aug-31 12:54:21.447 [main] DEBUG nextflow.cli.CmdRun - Applied DSL=2 from script declaration
+Aug-31 12:54:21.460 [main] DEBUG nextflow.cli.CmdRun - Launching `main.nf` [nasty_swartz] DSL2 - revision: 49465e2bec
+Aug-31 12:54:21.461 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins default=[]
+Aug-31 12:54:21.461 [main] DEBUG nextflow.plugin.PluginsFacade - Plugins resolved requirement=[]
+Aug-31 12:54:21.495 [main] DEBUG nextflow.Session - Session UUID: edf798af-fee9-4a22-9724-283bc409d5bb
+Aug-31 12:54:21.495 [main] DEBUG nextflow.Session - Run name: nasty_swartz
+Aug-31 12:54:21.495 [main] DEBUG nextflow.Session - Executor pool size: 22
+Aug-31 12:54:21.500 [main] DEBUG nextflow.file.FilePorter - File porter settings maxRetries=3; maxTransfers=50; pollTimeout=null
+Aug-31 12:54:21.503 [main] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'FileTransfer' minSize=10; maxSize=66; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Aug-31 12:54:21.517 [main] DEBUG nextflow.cli.CmdRun - 
+  Version: 25.04.6 build 5954
+  Created: 01-07-2025 11:27 UTC (18:27 ICST)
+  System: Linux 6.11.0-29-generic
+  Runtime: Groovy 4.0.26 on Java HotSpot(TM) 64-Bit Server VM 17.0.12+8-LTS-286
+  Encoding: UTF-8 (UTF-8)
+  Process: 2623069@phemarajata-Stealth-16-MercedesAMG-A1VGG [127.0.1.1]
+  CPUs: 22 - Mem: 62.3 GB (18.3 GB) - Swap: 8 GB (8 GB)
+Aug-31 12:54:21.549 [main] DEBUG nextflow.Session - Work-dir: /home/phemarajata/wf-assembly-snps-final-local/work [ext2/ext3]
+Aug-31 12:54:21.572 [main] DEBUG nextflow.executor.ExecutorFactory - Extension executors providers=[]
+Aug-31 12:54:21.579 [main] DEBUG nextflow.Session - Observer factory: DefaultObserverFactory
+Aug-31 12:54:21.597 [main] DEBUG nextflow.Session - Observer factory (v2): LinObserverFactory
+Aug-31 12:54:21.613 [main] DEBUG nextflow.cache.CacheFactory - Using Nextflow cache factory: nextflow.cache.DefaultCacheFactory
+Aug-31 12:54:21.619 [main] DEBUG nextflow.util.CustomThreadPool - Creating default thread pool > poolSize: 23; maxThreads: 1000
+Aug-31 12:54:21.692 [main] DEBUG nextflow.Session - Session start
+Aug-31 12:54:21.695 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow started -- trace file: /home/phemarajata/Downloads/bp_finalsetresults_integrated/pipeline_info/execution_trace_2025-08-31_12-54-21.txt
+Aug-31 12:54:21.701 [main] DEBUG nextflow.Session - Using default localLib path: /home/phemarajata/wf-assembly-snps-final-local/lib
+Aug-31 12:54:21.704 [main] DEBUG nextflow.Session - Adding to the classpath library: /home/phemarajata/wf-assembly-snps-final-local/lib
+Aug-31 12:54:21.705 [main] DEBUG nextflow.Session - Adding to the classpath library: /home/phemarajata/wf-assembly-snps-final-local/lib/nfcore_external_java_deps.jar
+Aug-31 12:54:22.182 [main] DEBUG nextflow.script.ScriptRunner - > Launching execution
+Aug-31 12:54:22.221 [main] INFO  nextflow.Nextflow - 
+
+-[2m----------------------------------------------------[0m-
+[0;34m     __         __ __ __     __            __     __  __    [0m
+[0;34m|  ||_  __  /\ (_ (_ |_ |\/||__)|  \_/ __ (_ |\ ||__)(_ [0m
+[0;34m|/\||      /--\__)__)|__|  ||__)|__ |     __)| \||   __) [0m
+
+[0;32m       Identify SNPs from genome assemblies.               [0m
+
+
+[0;35m     bacterial-genomics/wf-assembly-snps v1.0.2[0m
+-[2m----------------------------------------------------[0m-
+[1mCore Nextflow options[0m
+  [0;34mrunName                   : [0;32mnasty_swartz[0m
+  [0;34mcontainerEngine           : [0;32mdocker[0m
+  [0;34mlaunchDir                 : [0;32m/home/phemarajata/wf-assembly-snps-final-local[0m
+  [0;34mworkDir                   : [0;32m/home/phemarajata/wf-assembly-snps-final-local/work[0m
+  [0;34mprojectDir                : [0;32m/home/phemarajata/wf-assembly-snps-final-local[0m
+  [0;34muserName                  : [0;32mphemarajata[0m
+  [0;34mprofile                   : [0;32mlocal_workstation,docker[0m
+  [0;34mconfigFiles               : [0;32m/home/phemarajata/wf-assembly-snps-final-local/nextflow.config[0m
+
+[1mInput/output options[0m
+  [0;34minput                     : [0;32m/home/phemarajata/Downloads/bp_finalset[0m
+  [0;34moutdir                    : [0;32m/home/phemarajata/Downloads/bp_finalsetresults_integrated[0m
+
+[1mAnalysis options[0m
+  [0;34mrecombination             : [0;32mgubbins[0m
+
+[1mProfile options[0m
+  [0;34mprofile_cache_dir         : [0;32m/home/phemarajata/wf-assembly-snps-final-local/assets/.cache[0m
+
+[1mScalable workflow options[0m
+  [0;34mscalable_mode             : [0;32mtrue[0m
+  [0;34mmash_threshold            : [0;32m0.028[0m
+  [0;34mmax_cluster_size          : [0;32m50[0m
+  [0;34mgubbins_tree_builder      : [0;32miqtree[0m
+
+[1mInstitutional config options[0m
+  [0;34mconfig_profile_name       : [0;32mLocal workstation[0m
+  [0;34mconfig_profile_description: [0;32mLocal workstation profile for 12 cores and 64GB RAM[0m
+
+[1mMax job request options[0m
+  [0;34mmax_cpus                  : [0;32m12[0m
+  [0;34mmax_memory                : [0;32m64.GB[0m
+
+[1mGeneric options[0m
+  [0;34mtracedir                  : [0;32m/home/phemarajata/Downloads/bp_finalsetresults_integrated/pipeline_info[0m
+  [0;34mprocess_log_dir           : [0;32m/home/phemarajata/Downloads/bp_finalsetresults_integrated/pipeline_info/process_logs[0m
+  [0;34mqc_filecheck_log_dir      : [0;32m/home/phemarajata/Downloads/bp_finalsetresults_integrated/pipeline_info/qc_file_checks[0m
+
+!! Only displaying parameters that differ from the pipeline defaults !!
+-[2m----------------------------------------------------[0m-
+If you use bacterial-genomics/wf-assembly-snps for your analysis please cite:
+
+* The nf-core framework
+  https://doi.org/10.1038/s41587-020-0439-x
+
+* Software dependencies
+  https://github.com/bacterial-genomics/wf-assembly-snps/blob/main/CITATIONS.md
+-[2m----------------------------------------------------[0m-
+Aug-31 12:54:22.293 [main] WARN  nextflow.Nextflow - Found unexpected parameters:
+* --mash_min_copies: 1
+* --mash_kmer_size: 21
+* --mash_sketch_size: 50000
+Aug-31 12:54:22.294 [main] INFO  nextflow.Nextflow - - [2mIgnore this warning: params.schema_ignore_params = "mash_min_copies,mash_kmer_size,mash_sketch_size" [0m
+Aug-31 12:54:23.665 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.665 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.671 [main] DEBUG nextflow.executor.Executor - [warm up] executor > local
+Aug-31 12:54:23.677 [main] DEBUG n.processor.LocalPollingMonitor - Creating local task monitor for executor 'local' > cpus=12; memory=64 GB; capacity=22; pollInterval=100ms; dumpInterval=5m
+Aug-31 12:54:23.678 [main] DEBUG n.processor.TaskPollingMonitor - >>> barrier register (monitor: local)
+Aug-31 12:54:23.689 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX': maxForks=0; fair=false; array=0
+Aug-31 12:54:23.726 [main] INFO  nextflow.Nextflow - Running in clustering mode for scalable analysis
+Aug-31 12:54:23.731 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_low` matches labels `process_low` for process with name ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH
+Aug-31 12:54:23.731 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:MASH_SKETCH` matches process ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH
+Aug-31 12:54:23.733 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.733 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.734 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH': maxForks=0; fair=false; array=0
+Aug-31 12:54:23.742 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_DIST
+Aug-31 12:54:23.742 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:MASH_DIST` matches process ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_DIST
+Aug-31 12:54:23.743 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.743 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.745 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_DIST': maxForks=2; fair=false; array=0
+Aug-31 12:54:23.749 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_low` matches labels `process_low` for process with name ASSEMBLY_SNPS_SCALABLE:CLUSTERING:CLUSTER_GENOMES
+Aug-31 12:54:23.750 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:CLUSTER_GENOMES` matches process ASSEMBLY_SNPS_SCALABLE:CLUSTERING:CLUSTER_GENOMES
+Aug-31 12:54:23.752 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.752 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.753 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:CLUSTERING:CLUSTER_GENOMES': maxForks=0; fair=false; array=0
+Aug-31 12:54:23.789 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN
+Aug-31 12:54:23.790 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:SKA_ALIGN` matches process ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN
+Aug-31 12:54:23.791 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.791 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.792 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN': maxForks=2; fair=false; array=0
+Aug-31 12:54:23.799 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST
+Aug-31 12:54:23.800 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:IQTREE_FAST` matches process ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST
+Aug-31 12:54:23.801 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.801 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.802 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST': maxForks=2; fair=false; array=0
+Aug-31 12:54:23.808 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_low` matches labels `process_low` for process with name ASSEMBLY_SNPS_SCALABLE:FILTER_ATCG_COLUMNS
+Aug-31 12:54:23.810 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.810 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.810 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:FILTER_ATCG_COLUMNS': maxForks=0; fair=false; array=0
+Aug-31 12:54:23.819 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_high` matches labels `process_high` for process with name ASSEMBLY_SNPS_SCALABLE:GUBBINS_CLUSTER_DIAGNOSTIC
+Aug-31 12:54:23.819 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withName:GUBBINS_CLUSTER_DIAGNOSTIC` matches process ASSEMBLY_SNPS_SCALABLE:GUBBINS_CLUSTER_DIAGNOSTIC
+Aug-31 12:54:23.821 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.821 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.822 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:GUBBINS_CLUSTER_DIAGNOSTIC': maxForks=1; fair=false; array=0
+Aug-31 12:54:23.825 [main] INFO  nextflow.Nextflow - Integrating core SNPs and grafting trees from all clusters
+Aug-31 12:54:23.835 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_low` matches labels `process_low` for process with name ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:EXTRACT_CORE_SNPS
+Aug-31 12:54:23.837 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.837 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.837 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:EXTRACT_CORE_SNPS': maxForks=0; fair=false; array=0
+Aug-31 12:54:23.845 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:INTEGRATE_CORE_SNPS
+Aug-31 12:54:23.847 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.847 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.848 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:INTEGRATE_CORE_SNPS': maxForks=2; fair=false; array=0
+Aug-31 12:54:23.855 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_medium` matches labels `process_medium` for process with name ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:GRAFT_TREES
+Aug-31 12:54:23.857 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.857 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.858 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:GRAFT_TREES': maxForks=2; fair=false; array=0
+Aug-31 12:54:23.864 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_high` matches labels `process_high` for process with name ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:BUILD_INTEGRATED_TREE
+Aug-31 12:54:23.866 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.866 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.866 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:BUILD_INTEGRATED_TREE': maxForks=1; fair=false; array=0
+Aug-31 12:54:23.877 [main] DEBUG nextflow.script.ProcessConfig - Config settings `withLabel:process_low` matches labels `process_low` for process with name ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:CREATE_FINAL_SUMMARY
+Aug-31 12:54:23.878 [main] DEBUG nextflow.executor.ExecutorFactory - << taskConfig executor: local
+Aug-31 12:54:23.878 [main] DEBUG nextflow.executor.ExecutorFactory - >> processorType: 'local'
+Aug-31 12:54:23.879 [main] DEBUG nextflow.processor.TaskProcessor - Creating process 'ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:CREATE_FINAL_SUMMARY': maxForks=0; fair=false; array=0
+Aug-31 12:54:23.905 [main] DEBUG nextflow.Session - Workflow process names [dsl2]: INFILE_HANDLING_UNIX, MASH_SKETCH, IQTREE_FAST, ASSEMBLY_SNPS_SCALABLE:CLUSTERING:CLUSTER_GENOMES, GUBBINS_CLUSTER_DIAGNOSTIC, SNP_SITES, CREATE_SNP_DISTANCE_MATRIX_SNP_DISTS, ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX, ASSEMBLY_SNPS_SCALABLE:GUBBINS_CLUSTER_DIAGNOSTIC, CONVERT_GINGR_TO_FASTA_HARVESTTOOLS, ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:CREATE_FINAL_SUMMARY, MASK_RECOMBINANT_POSITIONS_BIOPYTHON, ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH, CORE_GENOME_ALIGNMENT_PARSNP, BUILD_INTEGRATED_TREE, MASH_DIST, REF_INFILE_HANDLING_UNIX, ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:EXTRACT_CORE_SNPS, FILTER_ATCG_COLUMNS, INTEGRATE_CORE_SNPS, ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:GRAFT_TREES, CONVERT_TSV_TO_EXCEL_PYTHON, ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_DIST, ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN, CREATE_FINAL_SUMMARY, ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:INTEGRATE_CORE_SNPS, EXTRACT_CORE_SNPS, USHER_PLACE, CALCULATE_PAIRWISE_DISTANCES_SNP_DISTS, GRAFT_TREES, CONVERT_SAMPLESHEET_PYTHON, CLUSTER_GENOMES, RECOMBINATION_GUBBINS, CREATE_EXCEL_RUN_SUMMARY_PYTHON, USHER_BUILD, CREATE_MASKED_SNP_DISTANCE_MATRIX_SNP_DISTS, ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST, ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:BUILD_INTEGRATED_TREE, ASSEMBLY_SNPS_SCALABLE:FILTER_ATCG_COLUMNS, BUILD_PHYLOGENETIC_TREE_PARSNP, RECOMBINATION_CLONALFRAMEML, SKA_ALIGN
+Aug-31 12:54:23.911 [main] DEBUG nextflow.Session - Igniting dataflow network (22)
+Aug-31 12:54:23.914 [PathVisitor-1] DEBUG nextflow.file.PathVisitor - files for syntax: glob; folder: /home/phemarajata/Downloads/bp_finalset/; pattern: **.{fasta,fas,fna,fsa,fa}{,.gz}; options: [checkIfExists:true]
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_DIST
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:CLUSTER_GENOMES
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:FILTER_ATCG_COLUMNS
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:GUBBINS_CLUSTER_DIAGNOSTIC
+Aug-31 12:54:23.915 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:EXTRACT_CORE_SNPS
+Aug-31 12:54:23.916 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:INTEGRATE_CORE_SNPS
+Aug-31 12:54:23.916 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:GRAFT_TREES
+Aug-31 12:54:23.916 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:BUILD_INTEGRATED_TREE
+Aug-31 12:54:23.916 [main] DEBUG nextflow.processor.TaskProcessor - Starting process > ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:CREATE_FINAL_SUMMARY
+Aug-31 12:54:23.916 [main] DEBUG nextflow.script.ScriptRunner - Parsed script files:
+  Script_b8eea625b0918f6a: /home/phemarajata/wf-assembly-snps-final-local/workflows/assembly_snps_scalable.nf
+  Script_b9a8232e0fa11be0: /home/phemarajata/wf-assembly-snps-final-local/modules/local/create_masked_snp_distance_matrix_snp_dists/main.nf
+  Script_daab3931d6dbebc6: /home/phemarajata/wf-assembly-snps-final-local/modules/local/convert_tsv_to_excel_python/main.nf
+  Script_b4f561c138f71092: /home/phemarajata/wf-assembly-snps-final-local/modules/local/build_integrated_tree/main.nf
+  Script_0a5ea6c77e76c1cd: /home/phemarajata/wf-assembly-snps-final-local/modules/local/cluster_genomes/main.nf
+  Script_8d4cafbe77c042c5: /home/phemarajata/wf-assembly-snps-final-local/subworkflows/local/clustered_snp_tree.nf
+  Script_1d5a91c0e68cf3fc: /home/phemarajata/wf-assembly-snps-final-local/modules/local/mash_sketch/main.nf
+  Script_de42343b4a60b37d: /home/phemarajata/wf-assembly-snps-final-local/modules/local/create_snp_distance_matrix_snp_dists/main.nf
+  Script_b8cf3768669b3e5b: /home/phemarajata/wf-assembly-snps-final-local/modules/local/ska_align/main.nf
+  Script_bdfe511ac4c90ab8: /home/phemarajata/wf-assembly-snps-final-local/subworkflows/local/recombination.nf
+  Script_92a8fd2e65506f13: /home/phemarajata/wf-assembly-snps-final-local/modules/local/create_excel_run_summary_python/main.nf
+  Script_a1f0b44ee6f8826f: /home/phemarajata/wf-assembly-snps-final-local/modules/local/extract_core_snps/main.nf
+  Script_c12fb94b1d276c65: /home/phemarajata/wf-assembly-snps-final-local/modules/local/filter_atcg_columns/main.nf
+  Script_cdc219c241584917: /home/phemarajata/wf-assembly-snps-final-local/modules/local/core_genome_alignment_parsnp/main.nf
+  Script_8ca59baef4465cd0: /home/phemarajata/wf-assembly-snps-final-local/subworkflows/local/integrate_results.nf
+  Script_8f3222acc5105b8e: /home/phemarajata/wf-assembly-snps-final-local/subworkflows/local/clustering.nf
+  Script_53b40eb3093c3510: /home/phemarajata/wf-assembly-snps-final-local/subworkflows/local/input_check.nf
+  Script_6ef5bdac66e9e392: /home/phemarajata/wf-assembly-snps-final-local/modules/local/build_phylogenetic_tree_parsnp/main.nf
+  Script_cf92b0cfd5970f35: /home/phemarajata/wf-assembly-snps-final-local/modules/local/convert_samplesheet_python/main.nf
+  Script_d3e379f9c47039c6: /home/phemarajata/wf-assembly-snps-final-local/modules/local/snp_sites/main.nf
+  Script_79dadc857ac629b0: /home/phemarajata/wf-assembly-snps-final-local/main.nf
+  Script_48f795bb493c5d37: /home/phemarajata/wf-assembly-snps-final-local/modules/local/mash_dist/main.nf
+  Script_a6271bb39939ccb8: /home/phemarajata/wf-assembly-snps-final-local/modules/local/create_final_summary/main.nf
+  Script_b86bc69fb8228a3e: /home/phemarajata/wf-assembly-snps-final-local/modules/local/recombination_clonalframeml/main.nf
+  Script_5b5197ce8a0c66dc: /home/phemarajata/wf-assembly-snps-final-local/modules/local/iqtree_fast/main.nf
+  Script_53027aa9816972db: /home/phemarajata/wf-assembly-snps-final-local/modules/local/calculate_pairwise_distances_snp_dists/main.nf
+  Script_3710c6c0a9c48c8b: /home/phemarajata/wf-assembly-snps-final-local/modules/local/usher_build/main.nf
+  Script_c7e04632065b0c3c: /home/phemarajata/wf-assembly-snps-final-local/modules/local/recombination_gubbins/main.nf
+  Script_65ed891bd0e407ab: /home/phemarajata/wf-assembly-snps-final-local/modules/local/usher_place/main.nf
+  Script_4fa35410fba01909: /home/phemarajata/wf-assembly-snps-final-local/subworkflows/local/usher_placement.nf
+  Script_4b0643d93d55c105: /home/phemarajata/wf-assembly-snps-final-local/modules/local/graft_trees/main.nf
+  Script_4232238f5de0333e: /home/phemarajata/wf-assembly-snps-final-local/modules/local/integrate_core_snps/main.nf
+  Script_d97613bdf9c0d9be: /home/phemarajata/wf-assembly-snps-final-local/modules/local/convert_gingr_to_fasta_harvesttools/main.nf
+  Script_30224b4410519b3a: /home/phemarajata/wf-assembly-snps-final-local/modules/local/mask_recombinant_positions_biopython/main.nf
+  Script_cf1907f7a901597f: /home/phemarajata/wf-assembly-snps-final-local/workflows/assembly_snps.nf
+  Script_b712480f57627fb6: /home/phemarajata/wf-assembly-snps-final-local/modules/local/infile_handling_unix/main.nf
+Aug-31 12:54:23.917 [main] DEBUG nextflow.script.ScriptRunner - > Awaiting termination 
+Aug-31 12:54:23.917 [main] DEBUG nextflow.Session - Session await
+Aug-31 12:54:24.195 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [3b/90cc8f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963573225_1)
+Aug-31 12:54:24.195 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [b8/41d63c] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963567325_1)
+Aug-31 12:54:24.195 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [85/8ec6d6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0016)
+Aug-31 12:54:24.195 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [88/030b61] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012303)
+Aug-31 12:54:24.196 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [13/ffd21b] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0150)
+Aug-31 12:54:24.195 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [2d/ea7790] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0021)
+Aug-31 12:54:24.196 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [ee/348ee3] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963564975_1)
+Aug-31 12:54:24.195 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [cf/2502d1] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963560735_1)
+Aug-31 12:54:24.195 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [37/cd64e6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0154)
+Aug-31 12:54:24.195 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [19/b8ac18] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963569325_1)
+Aug-31 12:54:24.195 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [65/e657af] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561835_1)
+Aug-31 12:54:24.195 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [f0/ec67a0] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963565015_1)
+Aug-31 12:54:24.195 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [27/5a7329] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566475_1)
+Aug-31 12:54:24.195 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [ac/ced49b] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_002110925_1_USA_Texas)
+Aug-31 12:54:24.195 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [a8/b108d9] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0005)
+Aug-31 12:54:24.195 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [cc/77b59f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0006)
+Aug-31 12:54:24.195 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [b3/238a18] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0202)
+Aug-31 12:54:24.196 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [6a/93877e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963560675_1)
+Aug-31 12:54:24.196 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [18/9ce214] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0018)
+Aug-31 12:54:24.196 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [fb/824b2a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0201)
+Aug-31 12:54:24.195 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [e5/0a3520] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963570575_1)
+Aug-31 12:54:24.195 [Actor Thread 25] INFO  nextflow.processor.TaskProcessor - [96/225752] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_002110985_1_USA_Puerto_Rico)
+Aug-31 12:54:24.237 [Actor Thread 24] DEBUG nextflow.util.ThreadPoolBuilder - Creating thread pool 'PublishDir' minSize=10; maxSize=66; workQueue=LinkedBlockingQueue[-1]; allowCoreThreadTimeout=false
+Aug-31 12:54:24.257 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [02/243a64] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0162)
+Aug-31 12:54:24.257 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [a0/aeef65] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014712955_1_Laos)
+Aug-31 12:54:24.257 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [0c/267021] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566085_1)
+Aug-31 12:54:24.258 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [98/a48d07] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963563475_1)
+Aug-31 12:54:24.258 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [6a/3ef69e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0012)
+Aug-31 12:54:24.259 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [ac/4a3092] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0015)
+Aug-31 12:54:24.263 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [4c/36f557] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963568705_1)
+Aug-31 12:54:24.263 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [34/156e53] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561835_1)
+Aug-31 12:54:24.264 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [74/ef500a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963560735_1)
+Aug-31 12:54:24.264 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [82/fd2f38] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_002110925_1_USA_Texas)
+Aug-31 12:54:24.265 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [63/ea59e1] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012358)
+Aug-31 12:54:24.266 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [c4/6ed9bb] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566495_1)
+Aug-31 12:54:24.263 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [ab/292729] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963573225_1)
+Aug-31 12:54:24.263 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [a8/77c46a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0003)
+Aug-31 12:54:24.268 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [9c/267622] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012330)
+Aug-31 12:54:24.265 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [c9/ac4246] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0051)
+Aug-31 12:54:24.266 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [04/c3d0a4] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0134)
+Aug-31 12:54:24.269 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [34/d3e46d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963569365_1)
+Aug-31 12:54:24.269 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [ed/e60271] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963568885_1)
+Aug-31 12:54:24.270 [Actor Thread 45] INFO  nextflow.processor.TaskProcessor - [29/0dd5a3] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0018)
+Aug-31 12:54:24.270 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [ce/187f12] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566475_1)
+Aug-31 12:54:24.271 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [89/5ff40d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561915_1)
+Aug-31 12:54:24.272 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [cf/074901] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963570575_1)
+Aug-31 12:54:24.272 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [9e/d33b98] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561975_1)
+Aug-31 12:54:24.272 [Actor Thread 31] INFO  nextflow.processor.TaskProcessor - [4c/9eeb7a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963565015_1)
+Aug-31 12:54:24.274 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [63/59854a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012303)
+Aug-31 12:54:24.274 [Actor Thread 27] INFO  nextflow.processor.TaskProcessor - [b4/d021fd] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963560675_1)
+Aug-31 12:54:24.274 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [ca/b4c7d3] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0029)
+Aug-31 12:54:24.275 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [d2/8febae] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0202)
+Aug-31 12:54:24.275 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [56/eef7aa] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0004)
+Aug-31 12:54:24.275 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [5a/cb180d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0150)
+Aug-31 12:54:24.275 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [b2/f620a4] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963564975_1)
+Aug-31 12:54:24.275 [Actor Thread 30] INFO  nextflow.processor.TaskProcessor - [a6/a9a1be] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0016)
+Aug-31 12:54:24.275 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [1d/c73e56] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566765_1)
+Aug-31 12:54:24.276 [Actor Thread 33] INFO  nextflow.processor.TaskProcessor - [b8/2d2d80] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0201)
+Aug-31 12:54:24.277 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [87/3aeff0] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0021)
+Aug-31 12:54:24.279 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [61/a074da] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_025847905_1_Viet_Nam)
+Aug-31 12:54:24.280 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [c3/409fa8] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0182)
+Aug-31 12:54:24.282 [Actor Thread 42] INFO  nextflow.processor.TaskProcessor - [5e/58c1b8] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0154)
+Aug-31 12:54:24.282 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [f8/6389d1] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014712955_1_Laos)
+Aug-31 12:54:24.282 [Actor Thread 29] INFO  nextflow.processor.TaskProcessor - [1b/0e1808] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963567325_1)
+Aug-31 12:54:24.284 [Actor Thread 40] INFO  nextflow.processor.TaskProcessor - [40/b94457] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0006)
+Aug-31 12:54:24.285 [Actor Thread 47] INFO  nextflow.processor.TaskProcessor - [f5/f7c54d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963569325_1)
+Aug-31 12:54:24.286 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [7a/abae57] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0005)
+Aug-31 12:54:24.288 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [0b/5b17a7] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_002110985_1_USA_Puerto_Rico)
+Aug-31 12:54:24.288 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [e9/e3b228] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963563475_1)
+Aug-31 12:54:24.290 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [a5/b32e38] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0162)
+Aug-31 12:54:24.301 [Actor Thread 27] INFO  nextflow.processor.TaskProcessor - [e2/6777f9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963569365_1)
+Aug-31 12:54:24.302 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [db/6d9f42] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0029)
+Aug-31 12:54:24.310 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [98/b0a012] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0004)
+Aug-31 12:54:24.311 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [a3/428a49] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0013)
+Aug-31 12:54:24.311 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [37/8c0d8f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0173)
+Aug-31 12:54:24.313 [Actor Thread 25] INFO  nextflow.processor.TaskProcessor - [ca/9cdf1b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566765_1)
+Aug-31 12:54:24.313 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [23/ca987a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0012)
+Aug-31 12:54:24.314 [Actor Thread 45] INFO  nextflow.processor.TaskProcessor - [37/5fd5a9] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0022)
+Aug-31 12:54:24.315 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [e8/feceae] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0141)
+Aug-31 12:54:24.315 [Actor Thread 55] INFO  nextflow.processor.TaskProcessor - [9f/c47f27] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963568705_1)
+Aug-31 12:54:24.317 [Actor Thread 56] INFO  nextflow.processor.TaskProcessor - [8b/84edfc] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0054)
+Aug-31 12:54:24.318 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [90/7d2cb6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963562795_1)
+Aug-31 12:54:24.320 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [d9/63cfc4] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0015)
+Aug-31 12:54:24.318 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [6d/0716a5] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0156)
+Aug-31 12:54:24.320 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [b2/30edb4] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963568885_1)
+Aug-31 12:54:24.323 [Actor Thread 29] INFO  nextflow.processor.TaskProcessor - [e6/3c29ef] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014712775_1_Laos)
+Aug-31 12:54:24.324 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [d7/3d0817] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963560945_1)
+Aug-31 12:54:24.326 [Actor Thread 60] INFO  nextflow.processor.TaskProcessor - [a5/de99f5] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0134)
+Aug-31 12:54:24.327 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [99/358c66] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963562795_1)
+Aug-31 12:54:24.331 [Actor Thread 58] INFO  nextflow.processor.TaskProcessor - [54/8a8acd] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012358)
+Aug-31 12:54:24.330 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [81/c6eb58] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0173)
+Aug-31 12:54:24.331 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [63/eaf66c] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561915_1)
+Aug-31 12:54:24.331 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [cf/76fbfd] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0013)
+Aug-31 12:54:24.332 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [4b/eec692] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566085_1)
+Aug-31 12:54:24.333 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [b0/5fdf3b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0022)
+Aug-31 12:54:24.334 [Actor Thread 57] INFO  nextflow.processor.TaskProcessor - [a4/3f52a7] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0054)
+Aug-31 12:54:24.337 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [97/dc0e7e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012370)
+Aug-31 12:54:24.339 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [17/d47913] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_025847905_1_Viet_Nam)
+Aug-31 12:54:24.340 [Actor Thread 27] INFO  nextflow.processor.TaskProcessor - [09/a1e4b5] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0025)
+Aug-31 12:54:24.342 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [c4/a6928e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963569645_1)
+Aug-31 12:54:24.342 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [e0/d31087] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963560915_1)
+Aug-31 12:54:24.342 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [53/0cd352] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963572615_1)
+Aug-31 12:54:24.342 [Actor Thread 25] INFO  nextflow.processor.TaskProcessor - [dd/0f0e7f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0148)
+Aug-31 12:54:24.343 [Actor Thread 32] INFO  nextflow.processor.TaskProcessor - [50/c0ec31] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0182)
+Aug-31 12:54:24.342 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [eb/53f84a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963560945_1)
+Aug-31 12:54:24.343 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [04/050c5d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963564375_1)
+Aug-31 12:54:24.344 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [a7/1b900e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_001207785_2_Malaysia)
+Aug-31 12:54:24.347 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [95/acec24] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0043)
+Aug-31 12:54:24.347 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [b6/0af132] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014712775_1_Laos)
+Aug-31 12:54:24.354 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [f6/2d95f4] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_009827035_1_Viet_Nam)
+Aug-31 12:54:24.354 [Actor Thread 47] INFO  nextflow.processor.TaskProcessor - [9b/3d69b1] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0183)
+Aug-31 12:54:24.354 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [52/31efd5] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566635_1)
+Aug-31 12:54:24.354 [Actor Thread 55] INFO  nextflow.processor.TaskProcessor - [8d/9a28b8] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_000773235_1_Australia)
+Aug-31 12:54:24.356 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [a5/27bfa2] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963565125_1)
+Aug-31 12:54:24.355 [Actor Thread 30] INFO  nextflow.processor.TaskProcessor - [37/f98b6d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0185)
+Aug-31 12:54:24.357 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [54/f6b49f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0051)
+Aug-31 12:54:24.358 [Actor Thread 40] INFO  nextflow.processor.TaskProcessor - [80/f5396c] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0141)
+Aug-31 12:54:24.359 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [47/301caf] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963568055_1)
+Aug-31 12:54:24.359 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [0f/6e7010] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012330)
+Aug-31 12:54:24.361 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [40/f601c7] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963564375_1)
+Aug-31 12:54:24.361 [Actor Thread 32] INFO  nextflow.processor.TaskProcessor - [02/4cc78b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561975_1)
+Aug-31 12:54:24.361 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [be/284255] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566495_1)
+Aug-31 12:54:24.363 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [96/3e9f71] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0181)
+Aug-31 12:54:24.365 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [be/835c75] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012365)
+Aug-31 12:54:24.366 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [3e/32f851] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0189)
+Aug-31 12:54:24.369 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [2d/52b775] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0136)
+Aug-31 12:54:24.369 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [d9/fccb2d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0159)
+Aug-31 12:54:24.373 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [08/d9e8e5] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0003)
+Aug-31 12:54:24.387 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [03/679720] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0136)
+Aug-31 12:54:24.388 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [a7/be7519] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0043)
+Aug-31 12:54:24.389 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [d6/4e37b9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963572615_1)
+Aug-31 12:54:24.389 [Actor Thread 60] INFO  nextflow.processor.TaskProcessor - [af/a600b1] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_001207785_2_Malaysia)
+Aug-31 12:54:24.387 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [7f/ba86c9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0156)
+Aug-31 12:54:24.390 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [27/2dd2e1] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0148)
+Aug-31 12:54:24.390 [Actor Thread 33] INFO  nextflow.processor.TaskProcessor - [b5/217bd6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0149)
+Aug-31 12:54:24.390 [Actor Thread 27] INFO  nextflow.processor.TaskProcessor - [ee/4ec81a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS013343)
+Aug-31 12:54:24.390 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [6f/8a4d1e] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012370)
+Aug-31 12:54:24.390 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [49/0c90a3] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014712915_1_Laos)
+Aug-31 12:54:24.390 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [ae/cf7920] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963563155_1)
+Aug-31 12:54:24.392 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [9e/40e91d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0178)
+Aug-31 12:54:24.392 [Actor Thread 42] INFO  nextflow.processor.TaskProcessor - [e6/363ab6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0006)
+Aug-31 12:54:24.392 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [39/5f8829] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0181)
+Aug-31 12:54:24.392 [Actor Thread 32] INFO  nextflow.processor.TaskProcessor - [ae/e52946] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0159)
+Aug-31 12:54:24.393 [Actor Thread 25] INFO  nextflow.processor.TaskProcessor - [53/7e4f05] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0189)
+Aug-31 12:54:24.394 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [d1/5fd7bd] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0142)
+Aug-31 12:54:24.394 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [d4/e9af28] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963570025_1)
+Aug-31 12:54:24.394 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [c3/a3505a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963571975_1)
+Aug-31 12:54:24.399 [Actor Thread 58] INFO  nextflow.processor.TaskProcessor - [61/2f17e8] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0025)
+Aug-31 12:54:24.399 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [d8/46115f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963560915_1)
+Aug-31 12:54:24.399 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [34/0915cc] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012365)
+Aug-31 12:54:24.399 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [6f/a9ff3d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963569645_1)
+Aug-31 12:54:24.402 [Actor Thread 60] INFO  nextflow.processor.TaskProcessor - [ea/d6af37] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963568055_1)
+Aug-31 12:54:24.402 [Actor Thread 57] INFO  nextflow.processor.TaskProcessor - [d1/bdfe2b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0178)
+Aug-31 12:54:24.402 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [c9/0b6bba] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014712915_1_Laos)
+Aug-31 12:54:24.402 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [e6/ec3e13] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0193)
+Aug-31 12:54:24.404 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [ef/9482d3] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_000774495_1_Australia)
+Aug-31 12:54:24.404 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [b4/20b31e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963563715_1)
+Aug-31 12:54:24.405 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [df/f66731] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (SRR12527885_contigs)
+Aug-31 12:54:24.408 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [e2/0a1bc8] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0144)
+Aug-31 12:54:24.411 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [67/439cad] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561435_1)
+Aug-31 12:54:24.411 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [d7/f10344] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012363)
+Aug-31 12:54:24.411 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [0f/5ef669] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0151)
+Aug-31 12:54:24.414 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [a9/f0c88a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0183)
+Aug-31 12:54:24.418 [Actor Thread 30] INFO  nextflow.processor.TaskProcessor - [b3/3eb11d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566635_1)
+Aug-31 12:54:24.418 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [e4/a0beb7] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_000774495_1_Australia)
+Aug-31 12:54:24.420 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [e1/524c17] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963565125_1)
+Aug-31 12:54:24.420 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [36/095b61] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_000773235_1_Australia)
+Aug-31 12:54:24.420 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [33/c8db06] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014712935_1_Laos)
+Aug-31 12:54:24.424 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [49/315ced] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS013348)
+Aug-31 12:54:24.424 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [1d/b1adce] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0028)
+Aug-31 12:54:24.425 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [21/a261f9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0193)
+Aug-31 12:54:24.433 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [0a/993a52] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012313)
+Aug-31 12:54:24.433 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [cc/133dc2] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0200)
+Aug-31 12:54:24.435 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [01/abc88f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS013348)
+Aug-31 12:54:24.436 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [c7/927208] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0165)
+Aug-31 12:54:24.437 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [3d/700a46] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0006)
+Aug-31 12:54:24.437 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [ce/aebb78] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0142)
+Aug-31 12:54:24.437 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [e0/6334f2] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963563715_1)
+Aug-31 12:54:24.439 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [07/e46036] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012320)
+Aug-31 12:54:24.440 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [5f/04ece3] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0151)
+Aug-31 12:54:24.440 [Actor Thread 32] INFO  nextflow.processor.TaskProcessor - [ac/b562a5] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0199)
+Aug-31 12:54:24.441 [Actor Thread 55] INFO  nextflow.processor.TaskProcessor - [da/fa9416] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0177)
+Aug-31 12:54:24.442 [Actor Thread 58] INFO  nextflow.processor.TaskProcessor - [59/7436c7] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963562695_1)
+Aug-31 12:54:24.443 [Actor Thread 54] INFO  nextflow.processor.TaskProcessor - [c4/3517d2] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963571055_1)
+Aug-31 12:54:24.444 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [d2/98c71a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0023)
+Aug-31 12:54:24.446 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [ff/75bf7c] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0041)
+Aug-31 12:54:24.447 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [6c/563b16] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0046)
+Aug-31 12:54:24.448 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [82/067e38] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0011)
+Aug-31 12:54:24.452 [Actor Thread 53] INFO  nextflow.processor.TaskProcessor - [e8/36ec2f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0164)
+Aug-31 12:54:24.452 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [3e/66c5bc] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963563155_1)
+Aug-31 12:54:24.452 [Actor Thread 45] INFO  nextflow.processor.TaskProcessor - [17/759abb] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0185)
+Aug-31 12:54:24.454 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [eb/2271e1] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0177)
+Aug-31 12:54:24.455 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [54/c81963] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_003268105_1_Viet_Nam)
+Aug-31 12:54:24.459 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [38/e3bc93] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS013343)
+Aug-31 12:54:24.459 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [0c/9c370d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_009827035_1_Viet_Nam)
+Aug-31 12:54:24.460 [Actor Thread 29] INFO  nextflow.processor.TaskProcessor - [3c/be48c6] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963571055_1)
+Aug-31 12:54:24.461 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [ab/7013e2] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0023)
+Aug-31 12:54:24.461 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [a6/bc252d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963571975_1)
+Aug-31 12:54:24.459 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [9f/9d8572] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012320)
+Aug-31 12:54:24.460 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [94/4a5193] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0041)
+Aug-31 12:54:24.463 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [29/964aeb] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0046)
+Aug-31 12:54:24.460 [Actor Thread 31] INFO  nextflow.processor.TaskProcessor - [8d/f1e0d3] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963562695_1)
+Aug-31 12:54:24.460 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [c4/802caa] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0149)
+Aug-31 12:54:24.463 [Actor Thread 57] INFO  nextflow.processor.TaskProcessor - [10/bd230d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0011)
+Aug-31 12:54:24.463 [Actor Thread 42] INFO  nextflow.processor.TaskProcessor - [5e/178028] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0139)
+Aug-31 12:54:24.463 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [7a/0e0c84] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0047)
+Aug-31 12:54:24.463 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [c3/372057] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0030)
+Aug-31 12:54:24.468 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [7c/cf5125] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963569685_1)
+Aug-31 12:54:24.470 [Actor Thread 55] INFO  nextflow.processor.TaskProcessor - [0e/b495c0] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0036)
+Aug-31 12:54:24.473 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [7d/685318] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0197)
+Aug-31 12:54:24.492 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [c6/2f1440] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0158)
+Aug-31 12:54:24.493 [Actor Thread 54] INFO  nextflow.processor.TaskProcessor - [5c/06b6b3] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012363)
+Aug-31 12:54:24.492 [Actor Thread 61] INFO  nextflow.processor.TaskProcessor - [2d/41cb39] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0030)
+Aug-31 12:54:24.494 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [34/b1a770] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS013346)
+Aug-31 12:54:24.494 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [dd/67ee0f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0172)
+Aug-31 12:54:24.495 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [c7/ad54a0] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0047)
+Aug-31 12:54:24.498 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [db/ac75a2] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963560585_1)
+Aug-31 12:54:24.498 [Actor Thread 40] INFO  nextflow.processor.TaskProcessor - [12/9ad9aa] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0199)
+Aug-31 12:54:24.499 [Actor Thread 56] INFO  nextflow.processor.TaskProcessor - [43/f382e6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0010)
+Aug-31 12:54:24.499 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [31/67326c] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0028)
+Aug-31 12:54:24.500 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [d2/652334] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0040)
+Aug-31 12:54:24.501 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [ef/3020f9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963569685_1)
+Aug-31 12:54:24.498 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [50/04abc8] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963562655_1)
+Aug-31 12:54:24.503 [Actor Thread 57] INFO  nextflow.processor.TaskProcessor - [ff/eaa637] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0036)
+Aug-31 12:54:24.503 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [33/da73b2] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0197)
+Aug-31 12:54:24.503 [Actor Thread 50] INFO  nextflow.processor.TaskProcessor - [cd/77956e] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561435_1)
+Aug-31 12:54:24.504 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [5d/dca458] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (SRR12527885_contigs)
+Aug-31 12:54:24.500 [Actor Thread 32] INFO  nextflow.processor.TaskProcessor - [c2/d6930e] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0158)
+Aug-31 12:54:24.501 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [9d/2e9d76] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0016)
+Aug-31 12:54:24.501 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [d5/52efa4] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0184)
+Aug-31 12:54:24.505 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [c4/332c31] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0170)
+Aug-31 12:54:24.505 [Actor Thread 30] INFO  nextflow.processor.TaskProcessor - [0c/816533] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0165)
+Aug-31 12:54:24.502 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [3d/f6299e] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0144)
+Aug-31 12:54:24.507 [Actor Thread 33] INFO  nextflow.processor.TaskProcessor - [cf/054e05] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012313)
+Aug-31 12:54:24.502 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [bf/a06b29] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0035)
+Aug-31 12:54:24.505 [Actor Thread 25] INFO  nextflow.processor.TaskProcessor - [db/3e8d28] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0200)
+Aug-31 12:54:24.510 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [73/d93c9c] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0139)
+Aug-31 12:54:24.510 [Actor Thread 58] INFO  nextflow.processor.TaskProcessor - [37/f6e886] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014712935_1_Laos)
+Aug-31 12:54:24.512 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [f8/a4ff67] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IE-0017)
+Aug-31 12:54:24.512 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [8a/9aedcd] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566855_1)
+Aug-31 12:54:24.514 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [a0/4cf915] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963570025_1)
+Aug-31 12:54:24.518 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [40/493fa6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012309)
+Aug-31 12:54:24.519 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [03/d93838] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963568785_1)
+Aug-31 12:54:24.520 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [3c/139944] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561855_1)
+Aug-31 12:54:24.520 [Actor Thread 42] INFO  nextflow.processor.TaskProcessor - [16/6fc08d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0020)
+Aug-31 12:54:24.521 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [5e/a6b0a8] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0191)
+Aug-31 12:54:24.521 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [11/20d905] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0184)
+Aug-31 12:54:24.524 [Actor Thread 49] INFO  nextflow.processor.TaskProcessor - [f1/fdf395] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0010)
+Aug-31 12:54:24.524 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [4a/a33927] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0016)
+Aug-31 12:54:24.524 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [85/aa54ff] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_003268105_1_Viet_Nam)
+Aug-31 12:54:24.526 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [13/576f43] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IE-0017)
+Aug-31 12:54:24.526 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [25/dd7223] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0003)
+Aug-31 12:54:24.529 [Actor Thread 31] INFO  nextflow.processor.TaskProcessor - [1f/3d342d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0035)
+Aug-31 12:54:24.531 [Actor Thread 47] INFO  nextflow.processor.TaskProcessor - [b2/056f94] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0143)
+Aug-31 12:54:24.532 [Actor Thread 15] INFO  nextflow.processor.TaskProcessor - [58/ebf87a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0176)
+Aug-31 12:54:24.535 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [ae/f5c922] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963567935_1)
+Aug-31 12:54:24.536 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [28/e51164] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0042)
+Aug-31 12:54:24.538 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [89/a1a86b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012309)
+Aug-31 12:54:24.541 [Actor Thread 57] INFO  nextflow.processor.TaskProcessor - [58/ec76cb] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0048)
+Aug-31 12:54:24.543 [Actor Thread 9] INFO  nextflow.processor.TaskProcessor - [d0/dc4d73] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS013346)
+Aug-31 12:54:24.545 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [1a/853141] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0146)
+Aug-31 12:54:24.545 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [a0/8869ab] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0021)
+Aug-31 12:54:24.545 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [24/4d292b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963560585_1)
+Aug-31 12:54:24.557 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [d7/77ca75] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS013364)
+Aug-31 12:54:24.538 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [df/856327] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0003)
+Aug-31 12:54:24.558 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [a9/042ec5] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0040)
+Aug-31 12:54:24.559 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [4a/b42b59] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014712835_1_Laos)
+Aug-31 12:54:24.559 [Actor Thread 19] INFO  nextflow.processor.TaskProcessor - [38/ed2250] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014713085_1_Laos)
+Aug-31 12:54:24.559 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [c5/5b18fb] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963563525_1)
+Aug-31 12:54:24.560 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [15/498da7] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS013352)
+Aug-31 12:54:24.561 [Actor Thread 25] INFO  nextflow.processor.TaskProcessor - [69/16ecfc] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0027)
+Aug-31 12:54:24.559 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [ea/d7b83d] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0024)
+Aug-31 12:54:24.559 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [f9/b24f09] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963571005_1)
+Aug-31 12:54:24.561 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [35/80ac1e] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0164)
+Aug-31 12:54:24.562 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [c4/551208] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0146)
+Aug-31 12:54:24.563 [Actor Thread 56] INFO  nextflow.processor.TaskProcessor - [17/6c7fc5] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0191)
+Aug-31 12:54:24.570 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [c7/b9ddd5] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963563525_1)
+Aug-31 12:54:24.571 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [f9/e73768] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561215_1)
+Aug-31 12:54:24.571 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [66/b47d26] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963565565_1)
+Aug-31 12:54:24.571 [Actor Thread 58] INFO  nextflow.processor.TaskProcessor - [60/2db77a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS013352)
+Aug-31 12:54:24.571 [Actor Thread 29] INFO  nextflow.processor.TaskProcessor - [02/51f595] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0170)
+Aug-31 12:54:24.573 [Actor Thread 33] INFO  nextflow.processor.TaskProcessor - [51/6ec9b7] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963562655_1)
+Aug-31 12:54:24.575 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [0d/08b0d1] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_002111145_1_USA_Arizona_ex_Costa_Rica)
+Aug-31 12:54:24.576 [Actor Thread 30] INFO  nextflow.processor.TaskProcessor - [97/52f7c4] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0172)
+Aug-31 12:54:24.577 [Actor Thread 45] INFO  nextflow.processor.TaskProcessor - [e4/30b827] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS013354)
+Aug-31 12:54:24.578 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [98/3d117a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963573095_1)
+Aug-31 12:54:24.579 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [1a/a2dd40] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963568785_1)
+Aug-31 12:54:24.580 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [87/76e835] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014712835_1_Laos)
+Aug-31 12:54:24.581 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [c2/b1d36b] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963571475_1)
+Aug-31 12:54:24.585 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [02/bd7fd2] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963565565_1)
+Aug-31 12:54:24.585 [Actor Thread 50] INFO  nextflow.processor.TaskProcessor - [b0/0bf836] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0020)
+Aug-31 12:54:24.586 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [ce/b400fa] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963571005_1)
+Aug-31 12:54:24.588 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [96/c9f04c] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_014712895_1_Laos)
+Aug-31 12:54:24.589 [Actor Thread 4] INFO  nextflow.processor.TaskProcessor - [1f/09648b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566855_1)
+Aug-31 12:54:24.591 [Actor Thread 1] INFO  nextflow.processor.TaskProcessor - [9a/b682aa] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_002111145_1_USA_Arizona_ex_Costa_Rica)
+Aug-31 12:54:24.593 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [3e/23edd9] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566175_1)
+Aug-31 12:54:24.593 [Actor Thread 53] INFO  nextflow.processor.TaskProcessor - [dd/74fc21] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0145)
+Aug-31 12:54:24.595 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [1e/4b9b4e] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012316)
+Aug-31 12:54:24.598 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [72/c8efc4] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963569795_1)
+Aug-31 12:54:24.601 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [27/691a06] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0024)
+Aug-31 12:54:24.601 [Actor Thread 54] INFO  nextflow.processor.TaskProcessor - [28/cd02d6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0138)
+Aug-31 12:54:24.601 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [dd/d25841] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963571475_1)
+Aug-31 12:54:24.602 [Actor Thread 32] INFO  nextflow.processor.TaskProcessor - [eb/ce366f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561855_1)
+Aug-31 12:54:24.605 [Actor Thread 42] INFO  nextflow.processor.TaskProcessor - [2c/45b512] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561215_1)
+Aug-31 12:54:24.605 [Actor Thread 20] INFO  nextflow.processor.TaskProcessor - [64/b394fb] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCF_003268075_1_Viet_Nam)
+Aug-31 12:54:24.597 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [7c/f998d8] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0166)
+Aug-31 12:54:24.608 [Actor Thread 31] INFO  nextflow.processor.TaskProcessor - [23/eee3fd] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS013354)
+Aug-31 12:54:24.611 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [61/058aef] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014713085_1_Laos)
+Aug-31 12:54:24.611 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [76/dde5ea] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012316)
+Aug-31 12:54:24.612 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [a9/f3c12f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0038)
+Aug-31 12:54:24.613 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [f9/4aa7b1] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0186)
+Aug-31 12:54:24.613 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [ca/e25b07] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0145)
+Aug-31 12:54:24.614 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [48/34dad4] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0045)
+Aug-31 12:54:24.616 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [69/692402] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS013364)
+Aug-31 12:54:24.616 [Actor Thread 29] INFO  nextflow.processor.TaskProcessor - [be/5bd62f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0027)
+Aug-31 12:54:24.616 [Actor Thread 50] INFO  nextflow.processor.TaskProcessor - [91/3813ba] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0048)
+Aug-31 12:54:24.618 [Actor Thread 8] INFO  nextflow.processor.TaskProcessor - [a2/5aeae4] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0021)
+Aug-31 12:54:24.619 [Actor Thread 59] INFO  nextflow.processor.TaskProcessor - [72/669adb] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963569795_1)
+Aug-31 12:54:24.619 [Actor Thread 7] INFO  nextflow.processor.TaskProcessor - [b1/59b060] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963562615_1)
+Aug-31 12:54:24.623 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [57/7c975f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0042)
+Aug-31 12:54:24.623 [Actor Thread 17] INFO  nextflow.processor.TaskProcessor - [37/f35c8d] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0166)
+Aug-31 12:54:24.628 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [26/cf70e1] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0045)
+Aug-31 12:54:24.631 [Actor Thread 46] INFO  nextflow.processor.TaskProcessor - [9d/8d260a] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012362)
+Aug-31 12:54:24.634 [Actor Thread 53] INFO  nextflow.processor.TaskProcessor - [73/27bec7] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0143)
+Aug-31 12:54:24.635 [Actor Thread 22] INFO  nextflow.processor.TaskProcessor - [c6/9323c6] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963565395_1)
+Aug-31 12:54:24.636 [Actor Thread 61] INFO  nextflow.processor.TaskProcessor - [18/52fb93] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0168)
+Aug-31 12:54:24.628 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [7b/cf77eb] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566625_1)
+Aug-31 12:54:24.638 [Actor Thread 41] INFO  nextflow.processor.TaskProcessor - [88/8e4532] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0192)
+Aug-31 12:54:24.638 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [18/65a624] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0052)
+Aug-31 12:54:24.638 [Actor Thread 6] INFO  nextflow.processor.TaskProcessor - [ef/77cfed] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0176)
+Aug-31 12:54:24.639 [Actor Thread 16] INFO  nextflow.processor.TaskProcessor - [91/b21fc5] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963563635_1)
+Aug-31 12:54:24.640 [Actor Thread 10] INFO  nextflow.processor.TaskProcessor - [74/d66bc1] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012362)
+Aug-31 12:54:24.641 [Actor Thread 42] INFO  nextflow.processor.TaskProcessor - [30/991766] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0032)
+Aug-31 12:54:24.641 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [80/95a009] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0038)
+Aug-31 12:54:24.641 [Actor Thread 57] INFO  nextflow.processor.TaskProcessor - [1f/9121fb] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0186)
+Aug-31 12:54:24.641 [Actor Thread 45] INFO  nextflow.processor.TaskProcessor - [85/2b0e27] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963565485_1)
+Aug-31 12:54:24.642 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [a8/56198a] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963567935_1)
+Aug-31 12:54:24.642 [Actor Thread 40] INFO  nextflow.processor.TaskProcessor - [64/89db34] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963566695_1)
+Aug-31 12:54:24.643 [Actor Thread 3] INFO  nextflow.processor.TaskProcessor - [1d/645143] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012306)
+Aug-31 12:54:24.647 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [aa/05e49b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566625_1)
+Aug-31 12:54:24.649 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [18/154ab8] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_014712895_1_Laos)
+Aug-31 12:54:24.651 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [50/39ff3f] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012312)
+Aug-31 12:54:24.655 [Actor Thread 48] INFO  nextflow.processor.TaskProcessor - [3f/cbe7f9] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0135)
+Aug-31 12:54:24.656 [Actor Thread 13] INFO  nextflow.processor.TaskProcessor - [ae/1744c9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCF_003268075_1_Viet_Nam)
+Aug-31 12:54:24.658 [Actor Thread 2] INFO  nextflow.processor.TaskProcessor - [13/ee44c2] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0168)
+Aug-31 12:54:24.658 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [1e/102e43] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963563065_1)
+Aug-31 12:54:24.660 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [51/e6bdd0] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0140)
+Aug-31 12:54:24.661 [Actor Thread 5] INFO  nextflow.processor.TaskProcessor - [7d/7bd716] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (ERS012332)
+Aug-31 12:54:24.662 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [b7/7e4ece] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0192)
+Aug-31 12:54:24.663 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [92/1e91c3] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0138)
+Aug-31 12:54:24.663 [Actor Thread 56] INFO  nextflow.processor.TaskProcessor - [b3/f3719c] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566175_1)
+Aug-31 12:54:24.665 [Actor Thread 27] INFO  nextflow.processor.TaskProcessor - [3e/e7543f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963573095_1)
+Aug-31 12:54:24.665 [Actor Thread 49] INFO  nextflow.processor.TaskProcessor - [e4/b24a84] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (IP-0005)
+Aug-31 12:54:24.671 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [7c/c0b389] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963562615_1)
+Aug-31 12:54:24.672 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [dc/e42496] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963561075_1)
+Aug-31 12:54:24.672 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [c8/9a7727] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0140)
+Aug-31 12:54:24.672 [Actor Thread 38] INFO  nextflow.processor.TaskProcessor - [36/a54da5] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963562965_1)
+Aug-31 12:54:24.674 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [b6/b61acc] Cached process > ASSEMBLY_SNPS_SCALABLE:INFILE_HANDLING_UNIX (GCA_963570105_1)
+Aug-31 12:54:24.677 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [ce/6891b9] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963563635_1)
+Aug-31 12:54:24.680 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [35/c271cd] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0005)
+Aug-31 12:54:24.683 [Actor Thread 26] INFO  nextflow.processor.TaskProcessor - [58/b38912] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012306)
+Aug-31 12:54:24.685 [Actor Thread 34] INFO  nextflow.processor.TaskProcessor - [80/afb660] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0052)
+Aug-31 12:54:24.684 [Actor Thread 24] INFO  nextflow.processor.TaskProcessor - [df/e64393] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963566695_1)
+Aug-31 12:54:24.685 [Actor Thread 18] INFO  nextflow.processor.TaskProcessor - [7c/099d0f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0032)
+Aug-31 12:54:24.689 [Actor Thread 44] INFO  nextflow.processor.TaskProcessor - [a6/1c2954] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963570105_1)
+Aug-31 12:54:24.689 [Actor Thread 36] INFO  nextflow.processor.TaskProcessor - [fe/8a82ef] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963565485_1)
+Aug-31 12:54:24.692 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [36/366ea6] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963565395_1)
+Aug-31 12:54:24.699 [Actor Thread 11] INFO  nextflow.processor.TaskProcessor - [18/cb41f2] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963561075_1)
+Aug-31 12:54:24.701 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [17/fa4202] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012332)
+Aug-31 12:54:24.702 [Actor Thread 51] INFO  nextflow.processor.TaskProcessor - [f7/2ba2ef] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (IP-0135)
+Aug-31 12:54:24.702 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [84/78689b] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963563065_1)
+Aug-31 12:54:24.702 [Actor Thread 21] INFO  nextflow.processor.TaskProcessor - [fd/0ded73] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (GCA_963562965_1)
+Aug-31 12:54:24.707 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [c4/3fc41f] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_SKETCH (ERS012312)
+Aug-31 12:54:24.729 [Actor Thread 23] DEBUG nextflow.sort.BigSort - Sort completed -- entries: 186; slices: 1; internal sort time: 0.009 s; external sort time: 0.013 s; total time: 0.022 s
+Aug-31 12:54:24.730 [Actor Thread 23] DEBUG nextflow.file.FileCollector - >> temp file exists? false
+Aug-31 12:54:24.731 [Actor Thread 23] DEBUG nextflow.file.FileCollector - Missed collect-file cache -- cause: java.nio.file.NoSuchFileException: /home/phemarajata/wf-assembly-snps-final-local/work/collect-file/31c1c68baf262bb1e8075264b1fdc724
+Aug-31 12:54:24.735 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [8a/89ca13] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:MASH_DIST (pairwise_distances)
+Aug-31 12:54:24.771 [Actor Thread 23] DEBUG nextflow.file.FileCollector - Saved collect-files list to: /home/phemarajata/wf-assembly-snps-final-local/work/collect-file/31c1c68baf262bb1e8075264b1fdc724
+Aug-31 12:54:24.782 [Actor Thread 23] DEBUG nextflow.file.FileCollector - Deleting file collector temp dir: /tmp/nxf-310663114991956749
+Aug-31 12:54:24.791 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [c0/609439] Cached process > ASSEMBLY_SNPS_SCALABLE:CLUSTERING:CLUSTER_GENOMES (clustering)
+Aug-31 12:54:24.818 [Actor Thread 37] INFO  nextflow.Nextflow - Found 4 clusters for phylogenetic analysis
+Aug-31 12:54:24.830 [Actor Thread 23] INFO  nextflow.processor.TaskProcessor - [e8/0415e7] Cached process > ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN (cluster_cluster_1)
+Aug-31 12:54:24.830 [Actor Thread 28] INFO  nextflow.processor.TaskProcessor - [93/9463e8] Cached process > ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN (cluster_cluster_2)
+Aug-31 12:54:24.830 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [1d/cb6a8d] Cached process > ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN (cluster_cluster_3)
+Aug-31 12:54:24.832 [Actor Thread 14] INFO  nextflow.processor.TaskProcessor - [65/f82342] Cached process > ASSEMBLY_SNPS_SCALABLE:SKA_ALIGN (cluster_cluster_0)
+Aug-31 12:54:24.849 [Actor Thread 39] INFO  nextflow.processor.TaskProcessor - [36/b08605] Cached process > ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST (cluster_cluster_0)
+Aug-31 12:54:24.849 [Actor Thread 37] INFO  nextflow.processor.TaskProcessor - [aa/cc12e4] Cached process > ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST (cluster_cluster_2)
+Aug-31 12:54:24.849 [Actor Thread 43] INFO  nextflow.processor.TaskProcessor - [df/b94d64] Cached process > ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST (cluster_cluster_1)
+Aug-31 12:54:24.850 [Actor Thread 35] INFO  nextflow.processor.TaskProcessor - [50/189344] Cached process > ASSEMBLY_SNPS_SCALABLE:IQTREE_FAST (cluster_cluster_3)
+Aug-31 12:54:24.852 [Actor Thread 48] ERROR nextflow.extension.OperatorImpl - @unknown
+groovy.lang.MissingMethodException: No signature of method: java.util.ArrayList.call() is applicable for argument types: (String, sun.nio.fs.UnixPath) values: [cluster_0, /home/phemarajata/wf-assembly-snps-final-local/work/65/f8234208714b1ddb8c8f8c9897cb69/cluster_0.aln.fa]
+Possible solutions: tail(), tail(), wait(), any(), last(), last()
+	at org.codehaus.groovy.runtime.ScriptBytecodeAdapter.unwrap(ScriptBytecodeAdapter.java:72)
+	at org.codehaus.groovy.vmplugin.v8.IndyGuardsFiltersAndSignatures.unwrap(IndyGuardsFiltersAndSignatures.java:163)
+	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
+	at Script_b8eea625b0918f6a$_runScript_closure3$_closure7$_closure13.doCall(Script_b8eea625b0918f6a:198)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:280)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+	at org.codehaus.groovy.vmplugin.v8.IndyInterface.fromCache(IndyInterface.java:321)
+	at nextflow.extension.MapOp$_apply_closure1.doCall(MapOp.groovy:56)
+	at jdk.internal.reflect.GeneratedMethodAccessor99.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)
+	at groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)
+	at org.codehaus.groovy.runtime.metaclass.ClosureMetaClass.invokeMethod(ClosureMetaClass.java:280)
+	at groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1007)
+	at groovy.lang.Closure.call(Closure.java:433)
+	at groovyx.gpars.dataflow.operator.DataflowOperatorActor.startTask(DataflowOperatorActor.java:120)
+	at groovyx.gpars.dataflow.operator.DataflowOperatorActor.onMessage(DataflowOperatorActor.java:108)
+	at groovyx.gpars.actor.impl.SDAClosure$1.call(SDAClosure.java:43)
+	at groovyx.gpars.actor.AbstractLoopingActor.runEnhancedWithoutRepliesOnMessages(AbstractLoopingActor.java:293)
+	at groovyx.gpars.actor.AbstractLoopingActor.access$400(AbstractLoopingActor.java:30)
+	at groovyx.gpars.actor.AbstractLoopingActor$1.handleMessage(AbstractLoopingActor.java:93)
+	at groovyx.gpars.util.AsyncMessagingCore.run(AsyncMessagingCore.java:132)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Aug-31 12:54:24.872 [Actor Thread 48] DEBUG nextflow.Session - Session aborted -- Cause: No signature of method: java.util.ArrayList.call() is applicable for argument types: (String, sun.nio.fs.UnixPath) values: [cluster_0, /home/phemarajata/wf-assembly-snps-final-local/work/65/f8234208714b1ddb8c8f8c9897cb69/cluster_0.aln.fa]
+Possible solutions: tail(), tail(), wait(), any(), last(), last()
+Aug-31 12:54:24.884 [Actor Thread 48] DEBUG nextflow.Session - The following nodes are still active:
+[process] ASSEMBLY_SNPS_SCALABLE:FILTER_ATCG_COLUMNS
+  status=ACTIVE
+  port 0: (queue) OPEN  ; channel: -
+  port 1: (cntrl) -     ; channel: $
+
+[process] ASSEMBLY_SNPS_SCALABLE:GUBBINS_CLUSTER_DIAGNOSTIC
+  status=ACTIVE
+  port 0: (queue) OPEN  ; channel: cluster_id
+  port 1: (queue) OPEN  ; channel: alignment
+  port 2: (queue) OPEN  ; channel: starting_tree
+  port 3: (cntrl) -     ; channel: $
+
+[process] ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:EXTRACT_CORE_SNPS
+  status=ACTIVE
+  port 0: (queue) OPEN  ; channel: -
+  port 1: (value) bound ; channel: clusters_file
+  port 2: (cntrl) -     ; channel: $
+
+[process] ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:INTEGRATE_CORE_SNPS
+  status=ACTIVE
+  port 0: (value) OPEN  ; channel: core_snp_files
+  port 1: (value) OPEN  ; channel: snp_position_files
+  port 2: (value) bound ; channel: clusters_file
+  port 3: (cntrl) -     ; channel: $
+
+[process] ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:GRAFT_TREES
+  status=ACTIVE
+  port 0: (value) OPEN  ; channel: tree_files
+  port 1: (value) bound ; channel: clusters_file
+  port 2: (value) OPEN  ; channel: integrated_alignment
+  port 3: (cntrl) -     ; channel: $
+
+[process] ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:BUILD_INTEGRATED_TREE
+  status=ACTIVE
+  port 0: (value) OPEN  ; channel: integrated_alignment
+  port 1: (value) OPEN  ; channel: sample_mapping
+  port 2: (cntrl) -     ; channel: $
+
+[process] ASSEMBLY_SNPS_SCALABLE:INTEGRATE_RESULTS:CREATE_FINAL_SUMMARY
+  status=ACTIVE
+  port 0: (value) bound ; channel: clusters_file
+  port 1: (value) bound ; channel: cluster_summary
+  port 2: (value) OPEN  ; channel: core_snp_summary
+  port 3: (value) OPEN  ; channel: tree_grafting_report
+  port 4: (value) OPEN  ; channel: phylogeny_report
+  port 5: (value) OPEN  ; channel: sample_mapping
+  port 6: (value) OPEN  ; channel: tree_summary
+  port 7: (cntrl) -     ; channel: $
+
+Aug-31 12:54:24.888 [main] DEBUG nextflow.Session - Session await > all processes finished
+Aug-31 12:54:24.889 [main] DEBUG nextflow.Session - Session await > all barriers passed
+Aug-31 12:54:24.889 [Task monitor] DEBUG n.processor.TaskPollingMonitor - <<< barrier arrives (monitor: local) - terminating tasks monitor poll loop
+Aug-31 12:54:24.893 [main] INFO  nextflow.Nextflow - -[0;35m[bacterial-genomics/wf-assembly-snps][0;31m Pipeline completed with errors[0m-
+Aug-31 12:54:24.894 [main] INFO  nextflow.Nextflow - -[0;35m[bacterial-genomics/wf-assembly-snps][0;31m Pipeline completed with errors[0m-
+Aug-31 12:54:24.898 [main] DEBUG n.trace.WorkflowStatsObserver - Workflow completed > WorkflowStats[succeededCount=0; failedCount=0; ignoredCount=0; cachedCount=382; pendingCount=0; submittedCount=0; runningCount=0; retriesCount=0; abortedCount=0; succeedDuration=0ms; failedDuration=0ms; cachedDuration=19h 38m 29s;loadCpus=0; loadMemory=0; peakRunning=0; peakCpus=0; peakMemory=0; ]
+Aug-31 12:54:24.899 [main] DEBUG nextflow.trace.TraceFileObserver - Workflow completed -- saving trace file
+Aug-31 12:54:24.900 [main] DEBUG nextflow.trace.ReportObserver - Workflow completed -- rendering execution report
+Aug-31 12:54:24.981 [Actor Thread 18] DEBUG nextflow.sort.BigSort - Sort completed -- entries: 382; slices: 1; internal sort time: 0.081 s; external sort time: 0.009 s; total time: 0.09 s
+Aug-31 12:54:24.981 [Actor Thread 18] DEBUG nextflow.file.FileCollector - >> temp file exists? true
+Aug-31 12:54:24.983 [Actor Thread 18] DEBUG nextflow.file.FileCollector - Retrieved cached collect-files from: /home/phemarajata/wf-assembly-snps-final-local/work/collect-file/e5db516c2d2737b55fe54d7bb7cb075a
+Aug-31 12:54:24.985 [Actor Thread 18] DEBUG nextflow.file.FileCollector - Deleting file collector temp dir: /tmp/nxf-15068907213021734474
+Aug-31 12:54:25.423 [main] DEBUG nextflow.trace.TimelineObserver - Workflow completed -- rendering execution timeline
+Aug-31 12:54:25.547 [main] DEBUG nextflow.cache.CacheDB - Closing CacheDB done
+Aug-31 12:54:25.566 [main] DEBUG nextflow.script.ScriptRunner - > Execution complete -- Goodbye
